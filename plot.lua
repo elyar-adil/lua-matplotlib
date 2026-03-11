@@ -1,12 +1,12 @@
 -- plot.lua: Pure Lua drawing library (matplotlib-style)
--- Depends on png.lua (must be in the same directory or package.path)
+-- Installed as the "matplotlib" LuaRocks module; depends on "matplotlib.png"
 --
 -- Two APIs:
 --   1. Low-level Canvas  – direct pixel/shape drawing
 --   2. High-level Figure – axes, data plots, labels  (matplotlib-like)
 --
 -- Canvas quick-start:
---   local plot = require("plot")
+--   local plot = require("matplotlib")
 --   local c = plot.new_canvas(400, 300)
 --   c:fill({255,255,255})
 --   c:line(10,10, 390,290, plot.RED, 2)
@@ -22,7 +22,7 @@
 --   fig:xlabel("X"); fig:ylabel("Y")
 --   fig:save("chart.png")
 
-local png = require("png")
+local png = require("matplotlib.png")
 local M   = {}
 
 -- ═══════════════════════════════════════════════════════════════════════════
