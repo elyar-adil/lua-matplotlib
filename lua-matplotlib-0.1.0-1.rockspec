@@ -2,8 +2,8 @@ package = "lua-matplotlib"
 version = "0.1.0-1"
 
 source = {
-   url = "git+https://github.com/elyar-adil/lua-matplotlib.git",
-   tag = "v0.1.0",
+   url    = "https://github.com/elyar-adil/lua-matplotlib/archive/c3f412080413b1b6a9fbdf98fe207f333ab4b5e2.tar.gz",
+   dir    = "lua-matplotlib-c3f412080413b1b6a9fbdf98fe207f333ab4b5e2",
 }
 
 description = {
