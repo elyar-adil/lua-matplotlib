@@ -546,8 +546,9 @@ function M.figure(width, height, opts)
         _ymin   = nil, _ymax = nil,
         _title  = nil, _xlabel = nil, _ylabel = nil,
         _color_idx = 0,
-        _grid   = false,
-        _legend = false,
+        _grid         = false,
+        _legend       = false,
+        _equal_aspect = false,
     }, Figure)
 end
 
@@ -561,6 +562,18 @@ function Figure:ylabel(t) self._ylabel = t  return self end
 function Figure:xlim(lo, hi) self._xmin = lo; self._xmax = hi  return self end
 --- Set y-axis data limits.
 function Figure:ylim(lo, hi) self._ymin = lo; self._ymax = hi  return self end
+--- Control axis behaviour.
+-- axis("equal")            – equal x/y scale (1 data unit = same pixel length on both axes)
+-- axis({xmin,xmax,ymin,ymax}) – set all four limits at once
+function Figure:axis(arg)
+    if arg == "equal" then
+        self._equal_aspect = true
+    elseif type(arg) == "table" then
+        self._xmin = arg[1]; self._xmax = arg[2]
+        self._ymin = arg[3]; self._ymax = arg[4]
+    end
+    return self
+end
 --- Show grid lines.
 function Figure:grid(on) self._grid = (on ~= false)  return self end
 --- Show legend.
@@ -712,6 +725,25 @@ function Figure:save(filename)
     local px1,py1,px2,py2 = self.px1, self.py1, self.px2, self.py2
     local pw = px2 - px1
     local ph = py2 - py1
+
+    -- Equal-aspect: expand the narrower data range so 1 unit = same pixel count
+    if self._equal_aspect then
+        local x_scale = pw / (xmax - xmin)   -- pixels per data unit, x-axis
+        local y_scale = ph / (ymax - ymin)   -- pixels per data unit, y-axis
+        if x_scale > y_scale then
+            -- x axis is "zoomed in" too much; expand x range
+            local x_center = (xmin + xmax) / 2
+            local half = (ph / y_scale) / 2
+            xmin = x_center - half
+            xmax = x_center + half
+        else
+            -- y axis is "zoomed in" too much; expand y range
+            local y_center = (ymin + ymax) / 2
+            local half = (pw / x_scale) / 2
+            ymin = y_center - half
+            ymax = y_center + half
+        end
+    end
 
     -- Data-to-pixel transform
     local function tx(x) return px1 + (x - xmin) / (xmax - xmin) * pw end

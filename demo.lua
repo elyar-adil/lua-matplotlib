@@ -218,7 +218,57 @@ do
 end
 
 -- ─────────────────────────────────────────────────────────────────────────────
--- Demo 6 – Direct PNG API (minimal, no plot.lua dependency)
+-- Demo 6 – xlim / ylim / axis("equal")
+-- ─────────────────────────────────────────────────────────────────────────────
+do
+    -- 6a: xlim + ylim to zoom into a portion of a sine wave
+    local fig = plot.figure(640, 480)
+    fig:title("xlim / ylim zoom")
+    fig:xlabel("x"); fig:ylabel("sin(x)")
+    fig:grid(true)
+
+    local xs, ys = {}, {}
+    for i = 0, 200 do
+        xs[i+1] = i * 2 * math.pi / 200
+        ys[i+1] = math.sin(xs[i+1])
+    end
+    fig:plot(xs, ys, {color=plot.BLUE, lw=2})
+    fig:xlim(math.pi/2, 3*math.pi/2)  -- zoom into [π/2, 3π/2]
+    fig:ylim(-1.1, 1.1)
+    fig:save("demo_xlim_ylim.png")
+    print("Saved: demo_xlim_ylim.png")
+
+    -- 6b: axis("equal") – a circle should look circular
+    local fig2 = plot.figure(640, 480)
+    fig2:title("axis(\"equal\") – circle looks circular")
+    fig2:xlabel("x"); fig2:ylabel("y")
+    fig2:grid(true)
+    fig2:axis("equal")
+
+    local cx_pts, cy_pts = {}, {}
+    for i = 0, 100 do
+        local a = 2 * math.pi * i / 100
+        cx_pts[i+1] = math.cos(a)
+        cy_pts[i+1] = math.sin(a)
+    end
+    fig2:plot(cx_pts, cy_pts, {color=plot.RED, lw=2, label="unit circle"})
+    fig2:legend(true)
+    fig2:save("demo_axis_equal.png")
+    print("Saved: demo_axis_equal.png")
+
+    -- 6c: axis({xmin,xmax,ymin,ymax}) – set all four limits at once
+    local fig3 = plot.figure(640, 480)
+    fig3:title("axis({xmin,xmax,ymin,ymax})")
+    fig3:xlabel("x"); fig3:ylabel("y")
+    fig3:grid(true)
+    fig3:plot(xs, ys, {color=plot.GREEN, lw=2})
+    fig3:axis({0, math.pi, -0.5, 1.1})
+    fig3:save("demo_axis_limits.png")
+    print("Saved: demo_axis_limits.png")
+end
+
+-- ─────────────────────────────────────────────────────────────────────────────
+-- Demo 7 – Direct PNG API (minimal, no plot.lua dependency)
 -- ─────────────────────────────────────────────────────────────────────────────
 do
     local W, H = 256, 256

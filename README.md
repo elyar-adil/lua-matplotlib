@@ -135,8 +135,10 @@ plot.color("red")            -- from name
 | `fig:title(str)` | Chart title |
 | `fig:xlabel(str)` | X-axis label |
 | `fig:ylabel(str)` | Y-axis label |
-| `fig:xlim(lo, hi)` | X-axis range |
-| `fig:ylim(lo, hi)` | Y-axis range |
+| `fig:xlim(lo, hi)` | X-axis data range |
+| `fig:ylim(lo, hi)` | Y-axis data range |
+| `fig:axis("equal")` | Equal x/y scale (circles appear round) |
+| `fig:axis({xmin,xmax,ymin,ymax})` | Set all four limits at once |
 | `fig:grid(bool)` | Show/hide grid |
 | `fig:legend(bool)` | Show/hide legend |
 | `fig:plot(xs, ys [,opts])` | Line plot |
